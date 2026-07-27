@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Regex Lab — pattern-based NLP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="scanlines"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">/</span><span class="brand-mark-alt">re</span><span class="brand-mark">/</span>
+    <span class="brand-name">Regex Lab</span>
+  </div>
+  <div class="brand-sub">pattern-matched text analysis, no ML required</div>
+</header>
+
+<main class="layout">
+
+  <!-- INPUT CONSOLE -->
+  <section class="panel console-panel">
+    <div class="panel-head">
+      <span class="dot dot-a"></span><span class="dot dot-b"></span><span class="dot dot-c"></span>
+      <span class="panel-title">input.txt</span>
+    </div>
+    <textarea id="input-text" class="console-textarea" spellcheck="false"
+      placeholder="Paste or type text here — try including an email, a date, a hashtag, or a URL...">Hey Sarah, this is Marcus from the Tokyo team. Loved the demo you sent on 03/14/2026 — genuinely amazing work! Quick issue though: the signup link https://example.com/join is broken, and support@example.com hasn't replied. Can you ping @devops or use #urgent so someone sees it by 5:30pm? Thanks!</textarea>
+    <div class="console-actions">
+      <button id="analyze-btn" class="btn btn-primary">
+        <span class="btn-icon">▸</span> Run analysis
+      </button>
+      <span id="status-text" class="status-text"></span>
+    </div>
+  </section>
+
+  <!-- ANNOTATED OUTPUT -->
+  <section class="panel">
+    <div class="panel-head"><span class="panel-title">scan.output</span></div>
+    <div id="annotated-text" class="annotated-text">
+      <p class="placeholder">Matches will highlight here after you run an analysis.</p>
+    </div>
+    <div id="legend" class="legend"></div>
+  </section>
+
+  <!-- STATS -->
+  <section class="panel card">
+    <h3 class="card-title">Text statistics</h3>
+    <div id="stats-grid" class="stats-grid"></div>
+  </section>
+
+  <!-- SENTIMENT -->
+  <section class="panel card">
+    <h3 class="card-title">Sentiment</h3>
+    <div id="sentiment-gauge" class="sentiment-gauge">
+      <div class="gauge-track">
+        <div id="gauge-fill" class="gauge-fill"></div>
+        <div id="gauge-marker" class="gauge-marker"></div>
+      </div>
+      <div class="gauge-labels">
+        <span>negative</span><span>neutral</span><span>positive</span>
+      </div>
+    </div>
+    <p id="sentiment-detail" class="sentiment-detail"></p>
+  </section>
+
+  <!-- WORD FREQUENCY -->
+  <section class="panel card">
+    <h3 class="card-title">Top tokens</h3>
+    <div id="freq-bars" class="freq-bars"></div>
+  </section>
+
+  <!-- PROPER NOUNS -->
+  <section class="panel card">
+    <h3 class="card-title">Likely proper nouns</h3>
+    <div id="proper-nouns" class="chip-row"></div>
+  </section>
+
+  <!-- CHATBOT -->
+  <section class="panel chat-panel">
+    <div class="panel-head"><span class="panel-title">chat.re — rule-based bot</span></div>
+    <div id="chat-log" class="chat-log">
+      <div class="chat-msg bot">
+        <span class="chat-tag">bot</span>
+        Hi — say hello, ask what I can do, or say thanks. Every reply here is chosen by a regex match, not a model.
+      </div>
+    </div>
+    <form id="chat-form" class="chat-form">
+      <input id="chat-input" type="text" autocomplete="off" placeholder="Type a message…" />
+      <button type="submit" class="btn btn-ghost">Send</button>
+    </form>
+  </section>
+
+</main>
+
+<footer class="footer">
+  Built with Python's <code>re</code> module — tokenizing, entity patterns, sentiment scoring, and chat intents are all regular expressions.
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
